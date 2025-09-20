@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRa Data Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            padding: 10px;
+            overflow-y: scroll;
+            height: 300px; /* Set height for scrolling */
+        }
+
+        #loading {
+            color: #888;
+        }
+    </style>
+    <script>
+        async function fetchData() {
+            try {
+                const response = await fetch('./received.txt');
+                const data = await response.text();
+                
+                // Split data into lines, reverse order, and join for display
+                const lines = data.trim().split('\n').reverse();
+                const formattedData = lines.join('\n');
+
+                const dataContainer = document.getElementById('data');
+                dataContainer.innerText = formattedData || 'No data received yet.';
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById('data').innerText = 'Error fetching data.';
+            }
+        }
+
+        // Fetch data every second
+        setInterval(fetchData, 1000);
+    </script>
+</head>
+<body>
+    <h1>LoRa Data Viewer</h1>
+    <p id="loading">Fetching new data every second...</p>
+    <pre id="data">Loading...</pre>
+</body>
+</html>
